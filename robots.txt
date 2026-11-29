@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://form-field-eight.vercel.app/sitemap.xml

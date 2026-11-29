@@ -1,0 +1,21 @@
+{
+  "name": "Form & Field — Bento Grid Showcase",
+  "short_name": "Form & Field",
+  "description": "Explore playful bento layouts, compare brand concepts, and shape a custom website brief.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f5ec",
+  "theme_color": "#183f32",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "assets/logo.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ]
+}

@@ -3,26 +3,180 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#183f32" />
-    <script>
-      document.documentElement.classList.add('js');
-      window.addEventListener('load', function () {
-        if (!document.documentElement.hasAttribute('data-motion-ready')) {
-          document.documentElement.classList.remove('js');
-        }
-      });
-    </script>
+    <meta name="theme-color" content="#f7f5ec" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Lance Ducante" />
     <meta
       name="description"
       content="Meet the website with room for your whole story. Explore playful bento layouts, find your direction, and shape a brief for a custom website with Form &amp; Field."
     />
     <title>Form &amp; Field - Bento Grid | Lance Ducante</title>
+    <link rel="canonical" href="https://form-field-eight.vercel.app/" />
     <link
       rel="icon"
       type="image/svg+xml"
       sizes="any"
       href="assets/favicon.svg"
     />
+    <link rel="apple-touch-icon" href="assets/logo.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link
+      rel="preload"
+      href="assets/fonts/bricolage-grotesque-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/onest-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Form &amp; Field" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://form-field-eight.vercel.app/" />
+    <meta
+      property="og:title"
+      content="Form &amp; Field — Bento Grid Web Design Showcase"
+    />
+    <meta
+      property="og:description"
+      content="Explore playful bento layouts, compare brand concepts, experiment in the live layout playground, and shape a custom website brief."
+    />
+    <meta
+      property="og:image"
+      content="https://form-field-eight.vercel.app/assets/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Form &amp; Field bento grid showcase preview featuring ivory, sage, forest green, lime, orange, and lilac layout compartments."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Form &amp; Field — Bento Grid Web Design Showcase"
+    />
+    <meta
+      name="twitter:description"
+      content="Explore playful bento layouts, compare brand concepts, experiment in the live layout playground, and shape a custom website brief."
+    />
+    <meta
+      name="twitter:image"
+      content="https://form-field-eight.vercel.app/assets/og-image.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Form &amp; Field bento grid showcase preview featuring ivory, sage, forest green, lime, orange, and lilac layout compartments."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://form-field-eight.vercel.app/#website",
+            "url": "https://form-field-eight.vercel.app/",
+            "name": "Form & Field",
+            "description": "An independent bento grid web design showcase with interactive layouts, brand concepts, and a browser-based project brief builder.",
+            "inLanguage": "en",
+            "author": {
+              "@type": "Person",
+              "name": "Lance Ducante"
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://form-field-eight.vercel.app/#webpage",
+            "url": "https://form-field-eight.vercel.app/",
+            "name": "Form & Field - Bento Grid | Lance Ducante",
+            "description": "Meet the website with room for your whole story. Explore playful bento layouts, find your direction, and shape a brief for a custom website with Form & Field.",
+            "isPartOf": {
+              "@id": "https://form-field-eight.vercel.app/#website"
+            },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://form-field-eight.vercel.app/assets/og-image.png",
+              "width": 1200,
+              "height": 630
+            },
+            "inLanguage": "en"
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://form-field-eight.vercel.app/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is bento right for every website?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It works especially well when you have a mix of content to explore: projects, products, services, or brand stories. Long articles and step-by-step tasks usually benefit from a simpler reading flow. A custom site can use both."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens to the grid on a phone?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The composition changes. Wide tiles become full-width sections, supporting tiles move into a natural reading order, and text gets the space it needs. Mobile should feel intentionally designed, rather than like a smaller desktop page."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can it use my existing colors and identity?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Bento is a way of arranging content, so it can take on your typography, colors, imagery, and tone. The concepts here are starting points for a conversation about your own identity."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does a bento website need lots of animation?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. The layout should communicate clearly while standing still. Interactions can help people explore or confirm an action, and motion should respect visitors who prefer a quieter experience."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What should I prepare for a custom website?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Start with your goal, intended audience, key pages, and any copy or brand assets you already have. A preferred timeline and budget range also help define the scope. You can use the brief builder above to capture a first direction."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        try {
+          var saved = window.localStorage.getItem('form-and-field-theme');
+          var dark =
+            saved === 'dark' ||
+            (saved !== 'light' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var theme = dark ? 'dark' : 'light';
+          root.dataset.theme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.content = dark ? '#101a15' : '#f7f5ec';
+        } catch (e) {}
+        window.addEventListener('load', function () {
+          if (!root.hasAttribute('data-motion-ready')) {
+            root.classList.remove('js');
+          }
+        });
+      })();
+    </script>
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
   </head>
@@ -98,8 +252,18 @@
           <a class="button button-small button-dark" href="#your-project"
             >Find your fit <span aria-hidden="true">↗</span></a
           >
+          <span
+            class="nav-indicator"
+            aria-hidden="true"
+            data-nav-indicator
+          ></span>
         </nav>
       </div>
+      <div
+        class="scroll-progress"
+        aria-hidden="true"
+        data-scroll-progress
+      ></div>
     </header>
 
     <dialog
@@ -163,26 +327,58 @@
           <figure class="tile hero-specimen">
             <div class="specimen-heading">
               <span>The layout is the personality</span>
+              <button
+                class="specimen-shuffle"
+                type="button"
+                data-specimen-shuffle
+                hidden
+              >
+                Rearrange <span aria-hidden="true">↻</span>
+              </button>
             </div>
-            <div class="specimen-grid" aria-hidden="true">
-              <div class="specimen-cell specimen-word">
+            <div
+              class="specimen-grid"
+              data-specimen-grid
+              data-arrangement="0"
+              aria-hidden="true"
+            >
+              <div
+                class="specimen-cell specimen-word"
+                data-specimen-cell="word"
+              >
                 <span>Less<br />ordinary.</span
                 ><span class="specimen-asterisk">✳</span>
               </div>
-              <div class="specimen-cell specimen-orange">
+              <div
+                class="specimen-cell specimen-orange"
+                data-specimen-cell="citrus"
+              >
                 <span class="citrus citrus-large"><span></span></span
                 ><span>Fresh perspective.</span>
               </div>
-              <div class="specimen-cell specimen-type">
-                <span>Aa</span><span>A type of feeling.</span>
+              <div
+                class="specimen-cell specimen-type"
+                data-specimen-cell="type"
+              >
+                <span data-specimen-glyph>Aa</span
+                ><span>A type of feeling.</span>
               </div>
-              <div class="specimen-cell specimen-note">
+              <div
+                class="specimen-cell specimen-note"
+                data-specimen-cell="note"
+              >
                 <span>Room for<br />the details.</span><span>Made to fit</span>
               </div>
             </div>
             <figcaption>
               One grid. Different-sized spaces. A story that fits together.
             </figcaption>
+            <p
+              class="sr-only"
+              role="status"
+              aria-atomic="true"
+              data-specimen-status
+            ></p>
           </figure>
 
           <div class="tile hero-principle">
@@ -376,9 +572,20 @@
                   Pair one featured project with a short introduction, selected
                   work, and a direct inquiry link.
                 </p>
-                <a class="text-link" href="#your-project"
-                  >Shape a creative brief <span aria-hidden="true">↗</span></a
-                >
+                <div class="concept-actions">
+                  <a class="text-link" href="#your-project"
+                    >Shape a creative brief
+                    <span aria-hidden="true">↗</span></a
+                  >
+                  <button
+                    class="text-link concept-try-link"
+                    type="button"
+                    data-load-direction="editorial:afterhours"
+                    hidden
+                  >
+                    Try in playground <span aria-hidden="true">↓</span>
+                  </button>
+                </div>
               </div>
             </details>
           </article>
@@ -421,9 +628,19 @@
                   hero product lead, then use supporting tiles for ingredients,
                   product details, and a clear shopping route.
                 </p>
-                <a class="text-link" href="#your-project"
-                  >Shape a product brief <span aria-hidden="true">↗</span></a
-                >
+                <div class="concept-actions">
+                  <a class="text-link" href="#your-project"
+                    >Shape a product brief <span aria-hidden="true">↗</span></a
+                  >
+                  <button
+                    class="text-link concept-try-link"
+                    type="button"
+                    data-load-direction="spotlight:terracotta"
+                    hidden
+                  >
+                    Try in playground <span aria-hidden="true">↓</span>
+                  </button>
+                </div>
               </div>
             </details>
           </article>
@@ -438,6 +655,9 @@
                   Stay for<br />a little<br /><em>longer.</em>
                 </div>
                 <div class="still-cup">
+                  <span class="coffee-steam" aria-hidden="true"
+                    ><i></i><i></i
+                  ></span>
                   <span class="coffee-saucer"
                     ><span class="coffee-cup"><span></span></span
                   ></span>
@@ -468,10 +688,20 @@
                   atmosphere with useful details, giving the menu, opening
                   hours, and directions their own easy-to-find places.
                 </p>
-                <a class="text-link" href="#your-project"
-                  >Shape a local business brief
-                  <span aria-hidden="true">↗</span></a
-                >
+                <div class="concept-actions">
+                  <a class="text-link" href="#your-project"
+                    >Shape a local business brief
+                    <span aria-hidden="true">↗</span></a
+                  >
+                  <button
+                    class="text-link concept-try-link"
+                    type="button"
+                    data-load-direction="gallery:orchard"
+                    hidden
+                  >
+                    Try in playground <span aria-hidden="true">↓</span>
+                  </button>
+                </div>
               </div>
             </details>
           </article>
@@ -595,40 +825,82 @@
                 <span
                   ><span class="status-dot" aria-hidden="true"></span> Your
                   little corner of the internet</span
-                ><span class="canvas-label">Live canvas</span>
+                >
+                <span class="canvas-label" data-canvas-fallback-label
+                  >Live canvas</span
+                >
+                <div class="canvas-actions" data-canvas-actions hidden>
+                  <div
+                    class="viewport-switch"
+                    role="group"
+                    aria-label="Preview canvas screen size"
+                  >
+                    <button
+                      type="button"
+                      data-canvas-viewport="desktop"
+                      aria-pressed="true"
+                    >
+                      Desktop
+                    </button>
+                    <button
+                      type="button"
+                      data-canvas-viewport="mobile"
+                      aria-pressed="false"
+                    >
+                      Phone
+                    </button>
+                  </div>
+                  <button
+                    class="canvas-action-button"
+                    type="button"
+                    data-shuffle-tiles
+                  >
+                    Shuffle <span aria-hidden="true">↻</span>
+                  </button>
+                </div>
               </div>
               <div
-                class="demo-grid"
-                data-demo-grid
-                data-composition="spotlight"
-                data-palette="orchard"
+                class="canvas-frame"
+                data-canvas-frame
+                data-viewport="desktop"
               >
-                <div class="demo-tile demo-anchor">
-                  <span class="eyebrow">A brand like no other</span>
-                  <h3>Something good is taking shape</h3>
-                  <p>
-                    A space for your ideas, your work, and whatever comes next.
-                  </p>
-                  <span class="demo-signature"
-                    >Your story starts here.
-                    <span aria-hidden="true">↗</span></span
-                  >
-                </div>
-                <div class="demo-tile demo-art">
-                  <span class="citrus citrus-demo" aria-hidden="true"
-                    ><span></span></span
-                  ><span>A fresh perspective.</span>
-                </div>
-                <div class="demo-tile demo-detail">
-                  <span class="eyebrow">The little things</span>
-                  <p>Considered.<br />Connected.<br />Completely you.</p>
-                </div>
-                <div class="demo-tile demo-note">
-                  <span>Room to grow.</span><span aria-hidden="true">↗</span>
+                <div
+                  class="demo-grid"
+                  data-demo-grid
+                  data-composition="spotlight"
+                  data-palette="orchard"
+                >
+                  <div class="demo-tile demo-anchor" data-demo-tile="anchor">
+                    <span class="eyebrow">A brand like no other</span>
+                    <h3>Something good is taking shape</h3>
+                    <p>
+                      A space for your ideas, your work, and whatever comes
+                      next.
+                    </p>
+                    <span class="demo-signature"
+                      >Your story starts here.
+                      <span aria-hidden="true">↗</span></span
+                    >
+                  </div>
+                  <div class="demo-tile demo-art" data-demo-tile="art">
+                    <span class="citrus citrus-demo" aria-hidden="true"
+                      ><span></span></span
+                    ><span>A fresh perspective.</span>
+                  </div>
+                  <div class="demo-tile demo-detail" data-demo-tile="detail">
+                    <span class="eyebrow">The little things</span>
+                    <p>Considered.<br />Connected.<br />Completely you.</p>
+                  </div>
+                  <div class="demo-tile demo-note" data-demo-tile="note">
+                    <span>Room to grow.</span><span aria-hidden="true">↗</span>
+                  </div>
                 </div>
               </div>
               <p class="canvas-caption" data-canvas-caption>
                 Spotlight composition · Orchard palette
+              </p>
+              <p class="canvas-tip" data-canvas-tip hidden>
+                Drag or select two tiles to swap compartments.
               </p>
             </div>
           </div>
@@ -764,6 +1036,9 @@
                   maxlength="600"
                   placeholder="Explore my work, book a service, discover a product…"
                 ></textarea>
+                <p class="field-hint field-meta" data-char-count hidden>
+                  0 / 600 characters
+                </p>
               </div>
               <p class="brief-direction">
                 Your canvas direction:
@@ -808,8 +1083,16 @@
                   type="button"
                   data-download-brief
                 >
-                  Download brief <span aria-hidden="true">↓</span></button
-                ><button class="text-link" type="button" data-edit-brief>
+                  Download brief <span aria-hidden="true">↓</span>
+                </button>
+                <button
+                  class="button button-outline"
+                  type="button"
+                  data-copy-brief
+                >
+                  Copy text
+                </button>
+                <button class="text-link" type="button" data-edit-brief>
                   Edit my answers
                 </button>
               </div>
