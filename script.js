@@ -3,13 +3,13 @@
 
   const compositionLabels = new Map([
     ['spotlight', 'Spotlight'],
-    ['editorial', 'Editorial'],
+    ['editorial', 'Wide top'],
     ['gallery', 'Gallery'],
   ]);
   const paletteLabels = new Map([
-    ['orchard', 'Orchard'],
-    ['terracotta', 'Terracotta'],
-    ['afterhours', 'After hours'],
+    ['orchard', 'Green'],
+    ['terracotta', 'Clay'],
+    ['afterhours', 'Plum'],
   ]);
 
   const direction = { composition: 'spotlight', palette: 'orchard' };
@@ -399,7 +399,7 @@
       toggle.setAttribute('aria-expanded', String(sidebar.open));
       toggle.setAttribute(
         'aria-label',
-        sidebar.open ? 'Close navigation' : 'Open navigation',
+        sidebar.open ? 'Close menu' : 'Open menu',
       );
       document.documentElement.classList.toggle('sidebar-open', sidebar.open);
     }
@@ -632,9 +632,9 @@
 
     const cells = [...grid.querySelectorAll('[data-specimen-cell]')];
     const arrangements = [
-      'Headline on top with featured visual',
-      'Visual anchored right with headline below',
-      'Notes on top with panoramic visual banner',
+      'Big idea on top',
+      'Image on the right',
+      'Small boxes on top',
     ];
     const glyphs = ['Aa', 'Bb', 'Ff', 'Gg', '&'];
     let arrangementIndex = 0;
@@ -652,7 +652,7 @@
         { duration: 460 },
       );
       if (status) {
-        status.textContent = `Specimen rearranged: ${arrangements[arrangementIndex]}.`;
+        status.textContent = `Grid rearranged: ${arrangements[arrangementIndex]}.`;
       }
     }
 
@@ -807,7 +807,7 @@
           filter.setAttribute('aria-pressed', String(filter === button));
         }
         if (status) {
-          status.textContent = `${visibleCount} ${visibleCount === 1 ? 'concept' : 'concepts'} shown. Filter: ${button.textContent.trim()}.`;
+          status.textContent = `${visibleCount} ${visibleCount === 1 ? 'example' : 'examples'} shown. Filter: ${button.textContent.trim()}.`;
         }
       });
     }
@@ -854,10 +854,10 @@
     const radios = [...controls.querySelectorAll('input[type="radio"]')];
     const initialTiles = [...canvas.querySelectorAll('[data-demo-tile]')];
     const tileNames = new Map([
-      ['anchor', 'Main story tile'],
-      ['art', 'Citrus artwork tile'],
-      ['detail', 'Brand detail tile'],
-      ['note', 'Closing note tile'],
+      ['anchor', 'Main box'],
+      ['art', 'Photo box'],
+      ['detail', 'Info box'],
+      ['note', 'Link box'],
     ]);
     let selectedTile = null;
     let draggedTile = null;
@@ -892,8 +892,8 @@
 
       clearSelection();
       if (announce && status) {
-        const nameA = tileNames.get(tileA.dataset.demoTile) || 'Tile';
-        const nameB = tileNames.get(tileB.dataset.demoTile) || 'Tile';
+        const nameA = tileNames.get(tileA.dataset.demoTile) || 'Box';
+        const nameB = tileNames.get(tileB.dataset.demoTile) || 'Box';
         status.textContent = `Swapped ${nameA} and ${nameB}.`;
       }
     }
@@ -906,11 +906,11 @@
     }
 
     function updateCaption(announce = false) {
-      const viewText = currentViewport === 'mobile' ? ' · Phone preview' : '';
-      const description = `${compositionLabels.get(direction.composition)} composition · ${paletteLabels.get(direction.palette)} palette${viewText}`;
+      const viewText = currentViewport === 'mobile' ? ' · Phone' : '';
+      const description = `${compositionLabels.get(direction.composition)} · ${paletteLabels.get(direction.palette)}${viewText}`;
       if (caption) caption.textContent = description;
       if (announce && status) {
-        status.textContent = `Canvas updated: ${description}.`;
+        status.textContent = `Preview updated: ${description}.`;
       }
     }
 
@@ -961,15 +961,12 @@
     }
 
     for (const tile of initialTiles) {
-      const name = tileNames.get(tile.dataset.demoTile) || 'Bento tile';
+      const name = tileNames.get(tile.dataset.demoTile) || 'Box';
       tile.setAttribute('draggable', 'true');
       tile.setAttribute('tabindex', '0');
       tile.setAttribute('role', 'button');
       tile.setAttribute('aria-pressed', 'false');
-      tile.setAttribute(
-        'aria-label',
-        `${name}. Select or drag to swap compartment position.`,
-      );
+      tile.setAttribute('aria-label', `${name}. Click or drag to swap places.`);
 
       tile.addEventListener('click', () => {
         if (suppressNextClick) {
@@ -978,7 +975,7 @@
         }
         if (selectedTile === tile) {
           clearSelection();
-          if (status) status.textContent = 'Tile selection cleared.';
+          if (status) status.textContent = 'Selection cleared.';
         } else if (selectedTile) {
           swapTiles(selectedTile, tile, true);
         } else {
@@ -986,7 +983,7 @@
           tile.classList.add('is-selected');
           tile.setAttribute('aria-pressed', 'true');
           if (status) {
-            status.textContent = `${name} selected. Choose another tile to swap positions, or press Escape to cancel.`;
+            status.textContent = `${name} selected. Pick another box to swap, or press Escape to cancel.`;
           }
         }
       });
@@ -997,7 +994,7 @@
           tile.click();
         } else if (event.key === 'Escape' && selectedTile) {
           clearSelection();
-          if (status) status.textContent = 'Tile selection cleared.';
+          if (status) status.textContent = 'Selection cleared.';
         }
       });
 
@@ -1057,7 +1054,7 @@
         { duration: 440 },
       );
       if (status) {
-        status.textContent = 'Canvas compartments shuffled into new slots.';
+        status.textContent = 'Boxes shuffled.';
       }
     });
 
@@ -1161,7 +1158,7 @@
 
     function updateCharCount() {
       if (!charCount) return;
-      charCount.textContent = `${goal.value.length} / ${goal.maxLength} characters`;
+      charCount.textContent = `${goal.value.length} / ${goal.maxLength}`;
     }
     if (charCount) {
       charCount.hidden = false;
@@ -1171,12 +1168,12 @@
     function validateField(field) {
       field.setCustomValidity('');
       if (field === brand && !field.value.trim()) {
-        field.setCustomValidity('Please enter a brand name or working title.');
+        field.setCustomValidity('Enter a name for your business or project.');
       } else if (field === projectType && !allowedTypes.has(field.value)) {
-        field.setCustomValidity('Please choose a website type.');
+        field.setCustomValidity('Choose a website type.');
       } else if (field.maxLength > 0 && field.value.length > field.maxLength) {
         field.setCustomValidity(
-          `Please use ${field.maxLength} characters or fewer.`,
+          `Use ${field.maxLength} characters or fewer.`,
         );
       }
     }
@@ -1226,22 +1223,21 @@
 
     function getBriefEntries() {
       return [
-        ['Brand or project', brief.brandName],
+        ['Name', brief.brandName],
         ['Website type', brief.projectType],
-        ['Visitor goal', brief.projectGoal || 'To be discussed'],
-        ['Composition', compositionLabels.get(direction.composition)],
-        ['Color palette', paletteLabels.get(direction.palette)],
+        ['Visitor goal', brief.projectGoal || 'Not set yet'],
+        ['Layout', compositionLabels.get(direction.composition)],
+        ['Colors', paletteLabels.get(direction.palette)],
       ];
     }
 
     function formatBriefText() {
       return [
-        'FORM & FIELD — PROJECT BRIEF',
+        'FORM & FIELD — SITE PLAN',
         '',
         ...getBriefEntries().map(([label, value]) => `${label}: ${value}`),
         '',
-        'Created with the Form & Field bento showcase.',
-        'A starting point for a project conversation, not a submitted inquiry.',
+        'Made with Form & Field. Nothing was sent anywhere.',
         '',
       ].join('\r\n');
     }
@@ -1280,8 +1276,7 @@
         showFieldError(field);
       }
       if (!form.reportValidity()) {
-        status.textContent =
-          'Please check the highlighted fields. Your answers are still here.';
+        status.textContent = 'Please fill in the marked fields.';
         return;
       }
 
@@ -1295,8 +1290,7 @@
       result.classList.remove('is-entering');
       window.requestAnimationFrame(() => result.classList.add('is-entering'));
       form.hidden = true;
-      status.textContent =
-        'Your brief is ready to download or copy. Nothing has been sent.';
+      status.textContent = 'Your plan is ready. Nothing was sent.';
       heading.focus();
     });
 
@@ -1306,8 +1300,8 @@
     });
 
     const conceptTypes = new Map([
-      ['creative', 'Creative portfolio'],
-      ['product', 'Product or brand launch'],
+      ['creative', 'Portfolio'],
+      ['product', 'Product or shop'],
       ['local', 'Local business'],
     ]);
 
@@ -1354,14 +1348,14 @@
           fallbackArea.remove();
         }
         copyButton.textContent = 'Copied ✓';
-        status.textContent = 'Project brief copied to your clipboard.';
+        status.textContent = 'Copied to clipboard.';
         window.clearTimeout(copyTimer);
         copyTimer = window.setTimeout(() => {
-          copyButton.textContent = 'Copy text';
+          copyButton.textContent = 'Copy';
         }, 2200);
       } catch {
         status.textContent =
-          'Could not copy automatically. You can select the brief above or download the file.';
+          'Could not copy. Select the text above or use Download.';
       }
     });
 
@@ -1393,17 +1387,17 @@
           }),
         );
         link.href = downloadUrl;
-        link.download = `form-and-field-${filename}-brief.txt`;
+        link.download = `form-and-field-${filename}-plan.txt`;
         link.hidden = true;
         document.body.append(link);
         link.click();
         status.textContent =
-          'Download requested. If no file appears, you can copy the brief above.';
+          'Download started. If no file appears, use Copy instead.';
         downloadTimer = window.setTimeout(releaseDownload, 30000);
       } catch {
         releaseDownload();
         status.textContent =
-          'The download could not start. Your brief is still above; you can select and copy it.';
+          'Could not start the download. Use Copy instead.';
       } finally {
         link.remove();
       }

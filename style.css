@@ -677,21 +677,6 @@ html.sidebar-open body {
   padding-bottom: clamp(2rem, 4vw, 4rem);
 }
 
-.section-kicker,
-.hero-footnote {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1.5rem;
-  color: var(--muted);
-  font-size: 0.75rem;
-}
-
-.section-kicker {
-  margin-bottom: 1.25rem;
-}
-
 .bento-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -733,12 +718,8 @@ html.js[data-motion-ready] .reveal-on-scroll.is-visible {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding-top: clamp(2rem, 4vw, 4rem);
+  justify-content: center;
   background: var(--sage);
-}
-
-.hero-anchor .eyebrow {
-  margin-bottom: 2rem;
 }
 
 .status-dot {
@@ -754,34 +735,6 @@ html.js[data-motion-ready] .reveal-on-scroll.is-visible {
 .hero-description {
   max-width: 46ch;
   margin-block: 1.5rem 1.75rem;
-}
-
-.hero-anchor-footer {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: auto;
-  padding-top: 2.5rem;
-  font-size: 0.75rem;
-}
-
-.tiny-grid {
-  display: grid;
-  width: 1.5rem;
-  height: 1.5rem;
-  flex: 0 0 auto;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 3px;
-}
-
-.tiny-grid i {
-  border: 1px solid currentColor;
-  border-radius: 2px;
-  transition:
-    background-color 280ms var(--ease),
-    transform 280ms var(--ease);
 }
 
 .hero-specimen {
@@ -915,8 +868,7 @@ html.js .specimen-cell {
 }
 
 .specimen-orange > :last-child,
-.specimen-type > :last-child,
-.specimen-note > :last-child {
+.specimen-type > :last-child {
   font-size: 0.7rem;
   line-height: 1.5;
 }
@@ -938,16 +890,11 @@ html.js .specimen-cell {
 
 .specimen-note {
   grid-area: note;
+  justify-content: flex-end;
   gap: 1rem;
   background: var(--surface);
   font-weight: 500;
   line-height: 1.3;
-}
-
-.hero-specimen figcaption {
-  max-width: 44ch;
-  color: #dde6d9;
-  font-size: 0.75rem;
 }
 
 .citrus {
@@ -981,7 +928,7 @@ html.js .specimen-cell {
 
 .hero-principle h2,
 .hero-responsive h2 {
-  margin-block: 1.25rem 0.75rem;
+  margin-block: 0 0.75rem;
   font-size: clamp(1.5rem, 2.3vw, 2.1rem);
 }
 
@@ -1082,11 +1029,6 @@ html.js .specimen-cell {
     translate 260ms var(--ease);
 }
 
-.hero-play-link .eyebrow {
-  color: inherit;
-  opacity: 0.78;
-}
-
 .hero-play-title {
   font-family: var(--font-display);
   font-size: clamp(1.75rem, 2.7vw, 2.5rem);
@@ -1114,17 +1056,6 @@ html.js .specimen-cell {
   border-radius: 50%;
   font-size: 1.25rem;
   transition: transform var(--duration) var(--ease);
-}
-
-.hero-footnote {
-  margin-top: 1rem;
-}
-
-.hero-footnote a {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  gap: 1rem;
 }
 
 .about {
@@ -1952,13 +1883,6 @@ html.js .demo-tile[draggable='true'] {
   color: var(--demo-light);
 }
 
-.demo-anchor .eyebrow,
-.demo-detail .eyebrow {
-  font-size: 0.6875rem;
-  color: inherit;
-  opacity: 0.75;
-}
-
 .demo-anchor h3 {
   font-size: clamp(1.25rem, 11cqi, 2.65rem);
   line-height: 1.08;
@@ -2000,7 +1924,7 @@ html.js .demo-tile[draggable='true'] {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: space-between;
+  justify-content: center;
   gap: 1rem;
   background: var(--demo-soft);
 }
@@ -2133,23 +2057,13 @@ html.js .demo-tile[draggable='true'] {
   align-items: flex-start;
 }
 
-.project-intro > .eyebrow {
-  margin-bottom: 1.5rem;
-  color: var(--lime);
-}
-
 .project-intro h2 em {
   color: var(--orange-light);
 }
 
-.project-intro > p:not(.eyebrow) {
+.project-intro > p {
   max-width: 40ch;
   margin-top: 1.5rem;
-}
-
-.project-intro .project-note {
-  color: #d4dfce;
-  font-size: 0.875rem;
 }
 
 .project-builder {
@@ -2254,10 +2168,6 @@ html.js .demo-tile[draggable='true'] {
   margin-top: 1rem;
 }
 
-.brief-result h3 {
-  margin-top: 0.75rem;
-}
-
 .brief-result.is-entering {
   animation: panel-swap-in 380ms var(--ease) both;
 }
@@ -2333,12 +2243,6 @@ html.js .demo-tile[draggable='true'] {
   padding-top: 0;
 }
 
-.faq-intro > p:last-child {
-  max-width: 30ch;
-  margin-top: 1.25rem;
-  color: var(--muted);
-}
-
 .faq-list {
   min-width: 0;
   border-top: 1px solid var(--line);
@@ -2376,12 +2280,6 @@ html.js .demo-tile[draggable='true'] {
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem 2rem;
-}
-
-.footer-main > p {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  line-height: 1.25;
 }
 
 .footer-bottom {
@@ -2677,10 +2575,6 @@ html.js .demo-tile[draggable='true'] {
 }
 
 @media (max-width: 39.999rem) {
-  .hero-anchor .eyebrow {
-    max-width: 26ch;
-  }
-
   .hero-anchor h1 {
     font-size: clamp(2.5rem, 10vw, 4rem);
   }
@@ -2692,11 +2586,6 @@ html.js .demo-tile[draggable='true'] {
 
   .hero-responsive {
     align-items: flex-start;
-  }
-
-  .hero-footnote {
-    align-items: flex-start;
-    flex-direction: column;
   }
 
   .concept-preview .mock-nav > :last-child {
@@ -2750,14 +2639,6 @@ html.js .demo-tile[draggable='true'] {
   summary:hover {
     text-decoration: underline;
     text-underline-offset: 0.3em;
-  }
-
-  .hero-anchor:hover .tiny-grid i:first-child {
-    background: currentColor;
-  }
-
-  .hero-anchor:hover .tiny-grid i:last-child {
-    transform: translate(1px, 1px);
   }
 
   .specimen-shuffle:hover {
